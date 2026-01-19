@@ -1,0 +1,104 @@
+-- Create the Main ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "DoritoAutoMorieaGUI"
+screenGui.Parent = game.Players.LocalPlayer:WaitForChild("PlayerGui")
+screenGui.ResetOnSpawn = false
+
+-- Main Frame
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "MainFrame"
+mainFrame.Size = UDim2.new(0, 250, 0, 300)
+mainFrame.Position = UDim2.new(0.5, -125, 0.5, -150)
+mainFrame.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Draggable = true -- Allows you to move the GUI
+mainFrame.Parent = screenGui
+
+-- Rounded Corners
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 10)
+corner.Parent = mainFrame
+
+-- Top Title (Dorito Spawner)
+local topTitle = Instance.new("TextLabel")
+topTitle.Size = UDim2.new(1, 0, 0, 40)
+topTitle.Text = "Dorito Spawner"
+topTitle.TextColor3 = Color3.fromRGB(255, 165, 0) -- Orange
+topTitle.BackgroundTransparency = 1
+topTitle.Font = Enum.Font.GothamBold
+topTitle.TextSize = 18
+topTitle.Parent = mainFrame
+
+-- Subtitle (dorito auto moriea)
+local subTitle = Instance.new("TextLabel")
+subTitle.Position = UDim2.new(0, 0, 0, 35)
+subTitle.Size = UDim2.new(1, 0, 0, 20)
+subTitle.Text = "dorito auto moriea"
+subTitle.TextColor3 = Color3.fromRGB(200, 200, 200)
+subTitle.BackgroundTransparency = 1
+subTitle.Font = Enum.Font.Gotham
+subTitle.TextSize = 12
+subTitle.Parent = mainFrame
+
+-- Function to create Toggles
+local function createToggle(name, text, position, callback)
+    local button = Instance.new("TextButton")
+    button.Name = name
+    button.Size = UDim2.new(0.8, 0, 0, 45)
+    button.Position = position
+    button.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+    button.Text = text
+    button.TextColor3 = Color3.white
+    button.Font = Enum.Font.GothamSemibold
+    button.TextSize = 14
+    button.AutoButtonColor = true
+    button.Parent = mainFrame
+    
+    local btnCorner = Instance.new("UICorner")
+    btnCorner.CornerRadius = UDim.new(0, 6)
+    btnCorner.Parent = button
+
+    local enabled = false
+    button.MouseButton1Click:Connect(function()
+        enabled = not enabled
+        if enabled then
+            button.BackgroundColor3 = Color3.fromRGB(255, 100, 0)
+            callback(true)
+        else
+            button.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+            callback(false)
+        end
+    end)
+end
+
+-- Toggle 1: Auto Moriea
+createToggle("AutoMoriea", "Turn auto moriea on", UDim2.new(0.1, 0, 0.3, 0), function(state)
+    if state then
+        print("Turning auto moriea on… Turned on")
+        -- Add your Auto Moriea logic here
+    else
+        print("Auto Moriea Off")
+    end
+end)
+
+-- Toggle 2: Auto Block
+createToggle("AutoBlock", "Turn auto block on", UDim2.new(0.1, 0, 0.55, 0), function(state)
+    if state then
+        print("Auto blocked Turned On")
+        -- Add your Auto Block logic here
+    else
+        print("Auto Block Off")
+    end
+end)
+
+-- Instruction Label
+local info = Instance.new("TextLabel")
+info.Position = UDim2.new(0, 0, 0.85, 0)
+info.Size = UDim2.new(1, 0, 0, 30)
+info.Text = "Check Output for Status"
+info.TextColor3 = Color3.fromRGB(100, 100, 100)
+info.BackgroundTransparency = 1
+info.Font = Enum.Font.GothamItalic
+info.TextSize = 10
+info.Parent = mainFrame
